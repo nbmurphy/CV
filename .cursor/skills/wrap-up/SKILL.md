@@ -68,16 +68,17 @@ You were prompted with "handoff", "read handoff", or "run handoff". Do this, in 
 
 ### 3. Decide which files are ready to commit
 
-Do not rebuild a Word file. Do not run pandoc.
+When he says the Markdown must be committed and the Word file is behind,
+rebuild the Word file from the Markdown the way the cv-agent skill does,
+then commit the pair. Delete the Word file only if he says to delete it.
+Do not run pandoc for any other reason.
 
 A document pair is a Markdown file and the .docx with the same basename.
-Commit a pair only when /cv-agent resume or /cv-agent cv has already written
-both files since the last commit. A bare /cv-agent does not write files. If
-the Markdown has uncommitted changes and the .docx does not,
-do not commit the Markdown. Tell Ben that /cv-agent has not rebuilt the Word
-file. A ~$ lock file is not evidence that Word is open. Do not commit one.
-If a lock file is tracked, remove it from the repository. Do not commit a
-.docx that has not been rebuilt from the current Markdown.
+Commit a pair only when both files match and the Word file was rebuilt from
+the current Markdown. A bare /cv-agent does not write files. A ~$ lock file
+is not evidence that Word is open. Do not commit one. If a lock file is
+tracked, remove it from the repository. Do not commit a .docx that has not
+been rebuilt from the current Markdown.
 
 The first /wrap-up in this repository commits the agent files only:
 .cursor/skills/, the symlinks in .claude/skills/, .claude/rules/cv-agent.md,
