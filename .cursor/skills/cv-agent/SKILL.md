@@ -26,7 +26,7 @@ Do not touch the document he did not name. Adding resume bullets is `/cv-agent r
 
 1. If his message asks a question, answer it and wait. Do not draft or edit on that turn.
 2. Read the Markdown file for current wording. Read `/Users/murphy/savvy_management/resume/README.md`, then only the sources that bear on the three Sorenson roles, when he asks to add activities. A polish pass does not need those sources.
-3. **Polish.** He has edited the Markdown, or he asks you to polish it. Read his wording, polish it, and write the polish into the Markdown and the Word file. In chat, show every wording change in this form, with a blank line between changes. Quote the changed words with enough of the line to find them. Do not reprint the document.
+3. **Polish.** He has edited the Markdown, or he asks you to polish it. Read his wording, polish it, and write the polish into the Markdown. Rebuild the Word file only when he asks. In chat, show every wording change in this form, with a blank line between changes. Quote the changed words with enough of the line to find them. Do not reprint the document.
 
 ```text
 old text
@@ -34,7 +34,7 @@ old text
 new text
 ```
 
-4. **Add activities** to the industry resume. This step runs only for `/cv-agent resume`. Draft new or moved bullets in chat and stop. Do not write either file on that turn. When he accepts, write both files of the resume pair. Any rewording of a line already in the Markdown uses the form above.
+4. **Add activities** to the industry resume. This step runs only for `/cv-agent resume`. Draft new or moved bullets in chat and stop. Do not write either file on that turn. When he accepts, write the Markdown. Rebuild the Word file only when he asks. Any rewording of a line already in the Markdown uses the form above.
 5. A new dated resume is a new pair, `N_Benjamin_Murphy_Software_Manager_<Mon>_<YYYY>.md` and `.docx`, leaving the June 2025 pair as it was. Do that when he asks for a new dated copy under `/cv-agent resume`. Otherwise update the pair he named.
 
 One question at a time. If two sources disagree on a date or a fact, ask him. Do not pick one.
@@ -46,10 +46,10 @@ One question at a time. If two sources disagree on a date or a fact, ask him. Do
 | Industry resume | `resume/N_Benjamin_Murphy_Software_Manager_Jun_2025.md` | `resume/N_Benjamin_Murphy_Software_Manager_Jun_2025.docx` |
 | Academic CV | `curriculum_vitae/N_Benjamin_Murphy_CV_2025_03_26.md` | `curriculum_vitae/N_Benjamin_Murphy_CV_2025_03_26.docx` |
 
-- Same basename, side by side. The Markdown is the wording to read. The June 2025 Markdown was transcribed from the Word file. His words were left as he wrote them.
+- Same basename, side by side. The Markdown is the source of truth. The Word file is for printing. The June 2025 Markdown was transcribed from the Word file. His words were left as he wrote them.
 - Areas of Expertise are one list in the resume Markdown. The Word file still lays those items out in three columns until the next rebuild.
-- If a `~$` lock file sits beside the Word file, Word has it open. Update the Markdown, do not write the Word file, and tell him.
-- Rebuild the Word file from the Markdown after a wording change. Copy the existing Word file aside and pass it as pandoc's reference doc, so the page setup survives. Read the Markdown as `markdown-tex_math_dollars` so dollar amounts stay currency.
+- A `~$` lock file is not a source. When he says Word is not open, delete the lock. Do not let a lock stop a Markdown edit. Rebuild the Word file only when he asks.
+- When he asks for the Word file, rebuild it from the Markdown. Copy the existing Word file aside and pass it as pandoc's reference doc, so the page setup survives. Read the Markdown as `markdown-tex_math_dollars` so dollar amounts stay currency.
 
 ```text
 cp FILE.docx /tmp/cv-agent-ref.docx

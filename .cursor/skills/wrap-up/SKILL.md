@@ -75,8 +75,9 @@ Commit a pair only when /cv-agent resume or /cv-agent cv has already written
 both files since the last commit. A bare /cv-agent does not write files. If
 the Markdown has uncommitted changes and the .docx does not,
 do not commit the Markdown. Tell Ben that /cv-agent has not rebuilt the Word
-file. If a ~$ lock file sits beside the .docx, Word has it open. Do not
-commit that .docx.
+file. A ~$ lock file is not evidence that Word is open. Do not commit one.
+If a lock file is tracked, remove it from the repository. Do not commit a
+.docx that has not been rebuilt from the current Markdown.
 
 The first /wrap-up in this repository commits the agent files only:
 .cursor/skills/, the symlinks in .claude/skills/, .claude/rules/cv-agent.md,
@@ -85,6 +86,7 @@ HANDOFF.md, and exchanges/. It does not commit resume/ or curriculum_vitae/.
 A later /wrap-up commits a pair after /cv-agent resume or /cv-agent cv has written both files.
 
 Context files are not document pairs. They may be committed on any run.
+Commit the `.cursor/rules/cv-agent.mdc` symlink with `.claude/rules/cv-agent.md`.
 
 Do not commit .DS_Store or a ~$ lock file. Do not commit a file that names
 Project Gaia, compensation, a performance rating, another person's review,
